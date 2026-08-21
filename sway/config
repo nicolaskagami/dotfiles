@@ -1,0 +1,214 @@
+# Sway configuration tuned to match the current COSMIC/Hyprland setup.
+
+include /etc/sway/config.d/*
+
+set $mod Mod1
+set $terminal kitty
+set $launcher fuzzel
+set $browser firefox
+set $files dolphin
+set $calculator gnome-calculator
+
+font pango:Noto Sans 16
+
+# COSMIC-like input behavior.
+input type:keyboard {
+    xkb_layout br
+    xkb_model pc105
+    repeat_delay 350
+    repeat_rate 35
+}
+
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0.25
+}
+
+input type:touchpad {
+    accel_profile flat
+    pointer_accel 0.25
+    natural_scroll disabled
+    tap enabled
+}
+
+focus_follows_mouse yes
+mouse_warping container
+focus_wrapping no
+workspace_auto_back_and_forth no
+
+# True i3 containers, with the compact geometry used in COSMIC.
+default_orientation auto
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 0
+gaps outer 0
+smart_borders off
+
+# border background text indicator child_border
+client.focused          #63d0df #272727 #f8f8f8 #63d0df #63d0df
+client.focused_inactive #515151 #272727 #c7c7c7 #515151 #515151
+client.unfocused        #343434 #1b1b1b #9b9b9b #343434 #343434
+client.urgent           #e06c75 #272727 #ffffff #e06c75 #e06c75
+client.placeholder      #343434 #1b1b1b #9b9b9b #343434 #343434
+client.background       #1b1b1b
+
+# No wallpaper: a plain black desktop on every output.
+output * bg #000000 solid_color
+
+floating_modifier $mod normal
+
+### Window management
+
+bindsym $mod+q kill
+bindsym $mod+Shift+q kill
+bindsym $mod+g fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+j split toggle
+bindsym $mod+a focus parent
+bindsym $mod+Tab focus next
+bindsym $mod+Shift+Tab focus prev
+
+# Arrow navigation, retained from the Hyprland setup.
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+Left exec ~/.config/sway/move-pane left
+bindsym $mod+Shift+Down exec ~/.config/sway/move-pane down
+bindsym $mod+Shift+Up exec ~/.config/sway/move-pane up
+bindsym $mod+Shift+Right exec ~/.config/sway/move-pane right
+
+# Current COSMIC ESDF navigation.
+bindsym $mod+s focus left
+bindsym $mod+d focus down
+bindsym $mod+e focus up
+bindsym $mod+f focus right
+bindsym $mod+Shift+s exec ~/.config/sway/move-pane left
+bindsym $mod+Shift+d exec ~/.config/sway/move-pane down
+bindsym $mod+Shift+e exec ~/.config/sway/move-pane up
+bindsym $mod+Shift+f exec ~/.config/sway/move-pane right
+
+# Explicit container controls when automatic restructuring is not enough.
+bindsym $mod+h split horizontal
+bindsym $mod+v split vertical
+bindsym $mod+b splith
+bindsym $mod+n splitv
+bindsym $mod+comma layout stacking
+bindsym $mod+period layout tabbed
+bindsym $mod+slash layout toggle split
+
+### Applications
+
+bindsym $mod+Return exec $terminal
+bindsym $mod+t exec $terminal
+bindsym $mod+r exec $launcher
+bindsym $mod+w exec $browser
+bindsym $mod+Shift+r exec $files
+bindsym $mod+c exec $calculator
+bindsym $mod+l exec swaylock --daemonize
+bindsym $mod+x exec pavucontrol
+
+### Hardware controls
+
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+### Screenshots
+
+bindsym Print exec grim -g "$(slurp)" - | satty -f -
+bindsym Shift+Print exec grim - | satty -f -
+
+### Workspaces
+
+set $ws1 1
+set $ws2 2
+set $ws3 3
+set $ws4 4
+set $ws5 5
+set $ws6 6
+set $ws7 7
+set $ws8 8
+set $ws9 9
+set $ws10 10
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Move and follow, matching the recent Hyprland behavior.
+bindsym $mod+Shift+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9; workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10; workspace number $ws10
+
+bindsym Control+$mod+Left workspace prev_on_output
+bindsym Control+$mod+Right workspace next_on_output
+bindsym Control+$mod+Shift+Left move container to workspace prev_on_output; workspace prev_on_output
+bindsym Control+$mod+Shift+Right move container to workspace next_on_output; workspace next_on_output
+
+# COSMIC-style output navigation.
+bindsym Control+$mod+s focus output left
+bindsym Control+$mod+f focus output right
+bindsym Control+$mod+Shift+s move container to output left; focus output left
+bindsym Control+$mod+Shift+f move container to output right; focus output right
+
+# Scratchpad.
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+### Resize mode
+
+mode "resize" {
+    bindsym Left resize shrink width 40 px
+    bindsym Right resize grow width 40 px
+    bindsym Up resize shrink height 40 px
+    bindsym Down resize grow height 40 px
+    bindsym s resize shrink width 40 px
+    bindsym f resize grow width 40 px
+    bindsym e resize shrink height 40 px
+    bindsym d resize grow height 40 px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+Control+r mode "resize"
+
+### Session and reload
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+Escape exec swaynag -t warning -m 'Exit the Sway session?' -B 'Exit' 'swaymsg exit'
+
+### Window rules
+
+for_window [app_id="^(pavucontrol|org.gnome.Calculator|sway-control)$"] floating enable, move position center
+for_window [class="^(Pavucontrol|Gnome-calculator)$"] floating enable, move position center
+for_window [title="(?i)picture.in.picture"] floating enable, sticky enable
+for_window [shell="xwayland"] title_format "%title [XWayland]"
+
+### Session services
+
+exec waybar
+exec mako
+exec /usr/lib/polkit-kde-authentication-agent-1
+exec swayidle -w timeout 600 'swaylock -f' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f'

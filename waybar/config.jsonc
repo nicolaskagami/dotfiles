@@ -1,0 +1,79 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "spacing": 0,
+  "fixed-center": true,
+  "reload_style_on_change": true,
+  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-center": ["clock"],
+  "modules-right": ["pulseaudio"],
+
+  "sway/workspaces": {
+    "format": "{name}",
+    "disable-scroll": true,
+    "disable-scroll-wraparound": true,
+    "disable-auto-back-and-forth": true,
+    "persistent-workspaces": {
+      "1": [], "2": [], "3": [], "4": [], "5": [],
+      "6": [], "7": [], "8": [], "9": [], "10": []
+    }
+  },
+
+  "sway/mode": {
+    "format": "{mode}"
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "<b>{:%A, %d %B %Y}</b>\n<small>{calendar}</small>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1
+    }
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 muted",
+    "format-icons": ["", "", ""],
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "",
+    "format-off": "",
+    "format-no-controller": "",
+    "format-connected": " {num_connections}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "on-click": "kitty --class sway-control -e bluetoothctl"
+  },
+
+  "network": {
+    "interval": 5,
+    "format-wifi": " {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-linked": "󰈀 linked",
+    "format-disconnected": "󰤭 offline",
+    "max-length": 18,
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+    "on-click": "kitty --class sway-control -e nmtui"
+  },
+
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  }
+}

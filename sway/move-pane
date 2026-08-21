@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+direction=${1:-}
+case "$direction" in
+    left|right)
+        destination_split=vertical
+        ;;
+    up|down)
+        destination_split=horizontal
+        ;;
+    *)
+        printf 'Usage: %s left|right|up|down\n' "$0" >&2
+        exit 2
+        ;;
+esac
+
+tree=$(swaymsg -t get_tree -r)
+focused_id=$(jq -r '.. | objects | select(.focused? == true) | .id' <<<"$tree" | head -n 1)
+[ -n "$focused_id" ] || exit 1
+
+# Once a pane is inside the perpendicular container created by the previous
+# keypress, native movement is exactly what we want: it lifts the pane out of
+# that container and continues in the requested direction.
+parent_layout=$(jq -r 'paths(objects | select(.focused? == true)) as $p | getpath($p[0:-2]).layout' <<<"$tree" | head -n 1)
+if { [[ "$direction" == left || "$direction" == right ]] && [[ "$parent_layout" == splitv ]]; } ||
+   { [[ "$direction" == up || "$direction" == down ]] && [[ "$parent_layout" == splith ]]; }; then
+    swaymsg -q "move $direction"
+    exit 0
+fi
+
+# Probe for a destination. focus_wrapping=no guarantees that focus remains on
+# the source pane when the requested workspace edge has been reached.
+swaymsg -q "focus $direction"
+destination_id=$(swaymsg -t get_tree -r | jq -r '.. | objects | select(.focused? == true) | .id' | head -n 1)
+
+if [ -z "$destination_id" ] || [ "$destination_id" = "$focused_id" ]; then
+    exit 0
+fi
+
+# Wrap the destination in a perpendicular split, then insert the source pane
+# into that new container. This behaves like dropping a pane onto its neighbor
+# instead of i3/Sway's default sibling swap.
+swaymsg -q "split $destination_split"
+swaymsg -q "[con_id=$focused_id] focus"
+swaymsg -q "move $direction"

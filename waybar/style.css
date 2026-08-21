@@ -1,0 +1,94 @@
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "Noto Sans", "Symbols Nerd Font Mono";
+  font-size: 18px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: #1b1b1b;
+  color: #e8e8e8;
+}
+
+#workspaces button {
+  min-width: 42px;
+  padding: 0;
+  margin: 0;
+  background: #1b1b1b;
+  color: #9b9b9b;
+}
+
+#workspaces button.empty {
+  color: #555555;
+}
+
+#workspaces button.visible {
+  color: #e8e8e8;
+}
+
+#workspaces button.focused {
+  background: #63d0df;
+  color: #101010;
+}
+
+#workspaces button.urgent {
+  background: #e06c75;
+  color: #101010;
+}
+
+#workspaces button:hover,
+#clock:hover,
+#tray:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover {
+  background: #434343;
+  color: #ffffff;
+}
+
+#mode {
+  padding: 0 10px;
+  background: #63d0df;
+  color: #101010;
+}
+
+#clock {
+  min-width: 96px;
+  padding: 0 8px;
+  font-weight: 600;
+}
+
+#tray,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery {
+  padding: 0 8px;
+  margin: 0;
+  background: #1b1b1b;
+  color: #e8e8e8;
+}
+
+#battery.warning {
+  color: #e5c07b;
+}
+
+#battery.critical {
+  background: #e06c75;
+  color: #101010;
+}
+
+tooltip {
+  border: 1px solid #515151;
+  border-radius: 0;
+  background: #272727;
+  color: #e8e8e8;
+}
+
+tooltip label {
+  padding: 6px;
+}
