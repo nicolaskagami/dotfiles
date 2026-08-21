@@ -1,0 +1,191 @@
+[accessibility]
+ui_scale = 1.0
+
+[bar.default]
+background_opacity = 1.0
+capsule_radius = 0.0
+center = [ "clock" ]
+concave_edge_corners = false
+end = [ "sysmon_3", "network", "volume", "battery", "tray", "notifications" ]
+hover_highlight = true
+margin_edge = 0
+margin_ends = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+scale = 1.0
+shadow = false
+start = [ "workspaces" ]
+thickness = 28
+
+    [bar.default.actions]
+    left = "none"
+    middle = "none"
+    right = "none"
+
+[shell]
+clipboard_image_action_command = "satty -f -"
+corner_radius_scale = 0.0
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.animation]
+    enabled = true
+    speed = 2.0
+
+    [shell.shadow]
+    alpha = 0.0
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.panel]
+    borders = false
+    control_center_placement = "floating"
+    control_center_position = "center"
+    open_near_click_control_center = false
+    shadow = false
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "solid"
+
+    [shell.screenshot]
+    copy_to_clipboard = false
+    pipe_command = "satty -f -"
+    pipe_to_command = true
+    save_to_file = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[system.monitor]
+gpu_poll_seconds = 2
+
+[control_center]
+show_session_button = false
+show_shortcut_labels = false
+width = 600
+
+[theme]
+builtin = "Tokyo-Night"
+mode = "dark"
+pure_black_dark = true
+source = "builtin"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty" ]
+
+[widget.clock]
+color = "on_surface"
+format = "{:%H:%M}"
+
+[widget.battery]
+color = "on_surface"
+
+[widget.brightness]
+color = "on_surface"
+
+[widget.launcher]
+color = "on_surface"
+
+[widget.media]
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+[widget.network]
+color = "on_surface"
+
+[widget.notifications]
+color = "on_surface"
+
+[widget.session]
+color = "on_surface"
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.temp]
+color = "on_surface"
+show_value = false
+
+[widget.sysmon_2]
+color = "on_surface"
+glyph = "gpu-usage"
+show_value = false
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.sysmon_3]
+color = "on_surface"
+glyph = "cpu-2"
+stat = "ram_used"
+type = "sysmon"
+
+[widget.taskbar]
+active_opacity = 1.0
+capsule = false
+inactive_opacity = 0.6
+only_active_workspace = false
+show_active_indicator = false
+show_window_title = false
+taskbar_max_width = 240
+type = "taskbar"
+
+[widget.tray]
+capsule = false
+
+[widget.volume]
+color = "on_surface"
+
+[widget.workspaces]
+active_pill_size = 1.0
+capsule = false
+empty_color = "on_surface_variant"
+focused_color = "primary"
+inactive_pill_size = 1.0
+occupied_color = "secondary"
+pill_scale = 1
+show_labels = true
+style = "regular"
+urgent_color = "error"
+
+[dock]
+enabled = false
+
+[wallpaper]
+enabled = false
+fill_color = "#000000"
