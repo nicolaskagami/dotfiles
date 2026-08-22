@@ -5,6 +5,10 @@ size = 14.0
 [env]
 TERM = "xterm-256color"
 
+[shell]
+program = "/usr/bin/bash"
+args = ["-l"]
+
 [font.normal]
 family = "Noto Sans Mono"
 style = "Regular"

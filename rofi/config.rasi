@@ -19,7 +19,7 @@ color-enabled: true;
 separator-style: "solid";
 fullscreen: true;
 
-terminal: "terminator";
+  terminal: "alacritty";
 case-sensitive: false;
 cycle: true;
 line-margin: 0;

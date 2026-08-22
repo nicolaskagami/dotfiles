@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+direction=${1:-next}
+case "$direction" in
+    next) step=1 ;;
+    prev) step=-1 ;;
+    *)
+        printf 'Usage: %s next|prev\n' "$0" >&2
+        exit 2
+        ;;
+esac
+
+workspace=$(swaymsg -t get_workspaces -r | jq -r '.[] | select(.focused) | .name')
+[ -n "$workspace" ] || exit 1
+
+tree=$(swaymsg -t get_tree -r)
+focused_id=$(jq -r '.. | objects | select(.focused? == true) | .id' <<<"$tree" | head -n 1)
+
+mapfile -t pane_ids < <(
+    jq -r --arg workspace "$workspace" '
+        .. | objects
+        | select(.type? == "workspace" and .name == $workspace)
+        | [.. | objects | select(.type? == "con" and .pid? != null) | .id]
+        | .[]
+    ' <<<"$tree"
+)
+
+count=${#pane_ids[@]}
+(( count > 1 )) || exit 0
+
+current=0
+for i in "${!pane_ids[@]}"; do
+    if [[ "${pane_ids[$i]}" == "$focused_id" ]]; then
+        current=$i
+        break
+    fi
+done
+
+target=$(( (current + step + count) % count ))
+swaymsg -q "[con_id=${pane_ids[$target]}] focus"
+

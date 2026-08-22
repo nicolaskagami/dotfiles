@@ -3,8 +3,8 @@
 include /etc/sway/config.d/*
 
 set $mod Mod1
-set $terminal kitty
-set $launcher fuzzel
+set $terminal alacritty
+set $launcher rofi -show drun
 set $browser firefox
 set $files dolphin
 set $calculator gnome-calculator
@@ -32,7 +32,7 @@ input type:touchpad {
 }
 
 focus_follows_mouse yes
-mouse_warping container
+mouse_warping none
 focus_wrapping no
 workspace_auto_back_and_forth no
 
@@ -66,8 +66,8 @@ bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 bindsym $mod+j split toggle
 bindsym $mod+a focus parent
-bindsym $mod+Tab focus next
-bindsym $mod+Shift+Tab focus prev
+bindsym $mod+Tab exec ~/.config/sway/cycle-pane next
+bindsym $mod+Shift+Tab exec ~/.config/sway/cycle-pane prev
 
 # Arrow navigation, retained from the Hyprland setup.
 bindsym $mod+Left focus left

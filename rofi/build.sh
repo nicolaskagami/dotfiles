@@ -1,23 +1,24 @@
-#!/bin/bash
-# Nicolas Silveira Kagami
-# rofi builder
+#!/usr/bin/env bash
 
-BASEDIR=$(cd `dirname "${BASH_SOURCE[0]}"` && pwd)
-BACKUP_FOLDER="$HOME/.dotfiles_backup"
+set -euo pipefail
 
-ROFI_FILE="$BASEDIR/rofi.conf"
-ROFI_LOCATION="$HOME/.config/rofi/config"
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+TARGET="$HOME/.config/rofi/config.rasi"
+SOURCE="$BASE_DIR/config.rasi"
+BACKUP_DIR="$HOME/.dotfiles_backup/rofi-$(date +%Y%m%d-%H%M%S)"
 
-if ! [ -d $BACKUP_FOLDER ]
-then
-    mkdir $BACKUP_FOLDER
+mkdir -p "$(dirname -- "$TARGET")"
+
+if [ -L "$TARGET" ] && [ "$(readlink -f -- "$TARGET")" = "$(readlink -f -- "$SOURCE")" ]; then
+    printf 'Already linked: %s\n' "$TARGET"
+    exit 0
 fi
-if [ -f $ROFI_FILE ]
-    then
-    if [ -f $ROFI_LOCATION ]
-    then
-        echo "rofi configuration file detected: Backing up to $BACKUP_FOLDER"
-        mv $ROFI_LOCATION $BACKUP_FOLDER/
-    fi
-    sudo ln -f -s $ROFI_FILE $ROFI_LOCATION
+
+if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
+    mkdir -p "$BACKUP_DIR"
+    mv -- "$TARGET" "$BACKUP_DIR/config"
+    printf 'Backed up: %s\n' "$BACKUP_DIR/config"
 fi
+
+ln -s -- "$SOURCE" "$TARGET"
+printf 'Linked: %s -> %s\n' "$TARGET" "$SOURCE"

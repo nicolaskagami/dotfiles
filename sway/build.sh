@@ -33,6 +33,7 @@ link_item() {
 
 link_item "$BASE_DIR/config" "$HOME/.config/sway/config"
 link_item "$BASE_DIR/move-pane" "$HOME/.config/sway/move-pane"
+link_item "$BASE_DIR/cycle-pane" "$HOME/.config/sway/cycle-pane"
 link_item "$DOTFILES_DIR/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 link_item "$DOTFILES_DIR/waybar/style.css" "$HOME/.config/waybar/style.css"
 link_item "$DOTFILES_DIR/fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
