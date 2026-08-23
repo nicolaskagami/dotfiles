@@ -5,7 +5,7 @@ set -euo pipefail
 sudo pacman -S --needed \
     sway swaybg swaylock swayidle \
     alacritty rofi \
-    cosmic-panel cosmic-applets cosmic-settings-daemon \
+    cosmic-panel cosmic-applets cosmic-settings-daemon cosmic-settings \
     cosmic-icon-theme cosmic-sound-theme \
     waybar mako \
     pipewire pipewire-pulse wireplumber playerctl brightnessctl \

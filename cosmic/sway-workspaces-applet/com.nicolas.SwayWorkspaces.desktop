@@ -2,7 +2,7 @@
 Name=Sway Workspaces
 Comment=Numbered Sway workspaces for COSMIC Panel
 Type=Application
-Exec=cosmic-applet-sway-workspaces
+Exec=@APPLET_BINARY@
 Terminal=false
 Categories=COSMIC;
 NoDisplay=true

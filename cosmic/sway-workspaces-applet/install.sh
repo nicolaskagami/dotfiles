@@ -10,5 +10,9 @@ cargo build --release --manifest-path "$SOURCE_DIR/Cargo.toml"
 
 mkdir -p "$(dirname -- "$TARGET_BIN")" "$(dirname -- "$TARGET_DESKTOP")"
 ln -sfn -- "$SOURCE_DIR/target/release/cosmic-applet-sway-workspaces" "$TARGET_BIN"
-ln -sfn -- "$SOURCE_DIR/com.nicolas.SwayWorkspaces.desktop" "$TARGET_DESKTOP"
+if [ -L "$TARGET_DESKTOP" ]; then
+    unlink -- "$TARGET_DESKTOP"
+fi
+sed "s|@APPLET_BINARY@|$TARGET_BIN|g" \
+    "$SOURCE_DIR/com.nicolas.SwayWorkspaces.desktop" >"$TARGET_DESKTOP"
 printf 'Installed COSMIC Sway workspace applet. Restart cosmic-panel to load it.\n'

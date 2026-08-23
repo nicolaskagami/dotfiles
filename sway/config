@@ -103,6 +103,7 @@ bindsym $mod+slash layout toggle split
 bindsym $mod+Return exec $terminal
 bindsym $mod+t exec $terminal
 bindsym $mod+r exec $launcher
+bindsym $mod+i exec cosmic-settings
 bindsym $mod+w exec $browser
 bindsym $mod+Shift+r exec $files
 bindsym $mod+c exec $calculator
@@ -211,5 +212,5 @@ for_window [shell="xwayland"] title_format "%title [XWayland]"
 exec cosmic-settings-daemon
 exec sh -c 'cosmic-panel || waybar'
 exec mako
-exec /usr/lib/polkit-kde-authentication-agent-1
+exec sh -c 'if [ -x /usr/lib/polkit-kde-authentication-agent-1 ]; then exec /usr/lib/polkit-kde-authentication-agent-1; elif [ -x /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 ]; then exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1; fi'
 exec swayidle -w timeout 600 'swaylock -f' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f'
