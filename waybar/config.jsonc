@@ -7,10 +7,11 @@
   "reload_style_on_change": true,
   "modules-left": ["sway/workspaces", "sway/mode"],
   "modules-center": ["clock"],
-  "modules-right": ["pulseaudio"],
+  "modules-right": ["pulseaudio", "network", "bluetooth", "battery"],
 
   "sway/workspaces": {
     "format": "{name}",
+    "tooltip": false,
     "disable-scroll": true,
     "disable-scroll-wraparound": true,
     "disable-auto-back-and-forth": true,
@@ -21,31 +22,23 @@
   },
 
   "sway/mode": {
-    "format": "{mode}"
+    "format": "{mode}",
+    "tooltip": false
   },
 
   "clock": {
     "format": "{:%H:%M}",
-    "tooltip-format": "<b>{:%A, %d %B %Y}</b>\n<small>{calendar}</small>",
-    "calendar": {
-      "mode": "month",
-      "weeks-pos": "right",
-      "on-scroll": 1
-    }
-  },
-
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8
+    "tooltip": false
   },
 
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 muted",
+    "format": "{icon}",
+    "format-muted": "󰖁",
     "format-icons": ["", "", ""],
     "scroll-step": 5,
     "on-click": "pavucontrol",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip": false
   },
 
   "bluetooth": {
@@ -53,27 +46,27 @@
     "format-disabled": "",
     "format-off": "",
     "format-no-controller": "",
-    "format-connected": " {num_connections}",
-    "tooltip-format-connected": "{device_enumerate}",
-    "on-click": "kitty --class sway-control -e bluetoothctl"
+    "format-connected": "",
+    "on-click": "blueman-manager",
+    "tooltip": false
   },
 
   "network": {
     "interval": 5,
-    "format-wifi": " {essid}",
-    "format-ethernet": "󰈀 wired",
-    "format-linked": "󰈀 linked",
-    "format-disconnected": "󰤭 offline",
-    "max-length": 18,
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-    "on-click": "kitty --class sway-control -e nmtui"
+    "format-wifi": "",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰤭",
+    "on-click": "nm-connection-editor",
+    "tooltip": false
   },
 
   "battery": {
     "states": { "warning": 25, "critical": 10 },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-plugged": " {capacity}%",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    "format": "{icon}",
+    "format-charging": "󰂄",
+    "format-plugged": "",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip": false
   }
 }

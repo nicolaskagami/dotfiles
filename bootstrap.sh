@@ -1,18 +1,18 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-# General Stuff
-sudo apt-get install -y -qq build-essential curl wget jq 
-sudo apt-get install -y -qq i3
-sudo apt install -y -qq lxappearance gtk-chtheme 
+set -euo pipefail
 
-bash i3/install.sh
-bash vim/install.sh
-bash terminator/install.sh
-bash greeter/install.sh
-bash themes/install.sh
+DOTFILES_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
-bash i3/build.sh
-bash vim/build.sh
-bash terminator/build.sh
-bash greeter/build.sh
-bash themes/build.sh
+if ! command -v pacman >/dev/null 2>&1; then
+    printf 'This bootstrap targets CachyOS and other Arch-based systems.\n' >&2
+    exit 1
+fi
+
+"$DOTFILES_DIR/sway/install.sh"
+"$DOTFILES_DIR/bash/build.sh"
+"$DOTFILES_DIR/nvim/setup.sh"
+"$DOTFILES_DIR/nerd-fonts/setup.sh"
+"$DOTFILES_DIR/git/build.sh"
+
+printf '\nSetup complete. Select Sway at the login screen.\n'

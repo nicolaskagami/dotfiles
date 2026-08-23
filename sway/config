@@ -1,4 +1,4 @@
-# Sway configuration tuned to match the current COSMIC/Hyprland setup.
+# Sway compositor with COSMIC shell components.
 
 include /etc/sway/config.d/*
 
@@ -69,7 +69,7 @@ bindsym $mod+a focus parent
 bindsym $mod+Tab exec ~/.config/sway/cycle-pane next
 bindsym $mod+Shift+Tab exec ~/.config/sway/cycle-pane prev
 
-# Arrow navigation, retained from the Hyprland setup.
+# Arrow-key navigation.
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
@@ -151,7 +151,7 @@ bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
-# Move and follow, matching the recent Hyprland behavior.
+# Move a container and follow it to the destination workspace.
 bindsym $mod+Shift+1 move container to workspace number $ws1; workspace number $ws1
 bindsym $mod+Shift+2 move container to workspace number $ws2; workspace number $ws2
 bindsym $mod+Shift+3 move container to workspace number $ws3; workspace number $ws3
@@ -208,7 +208,8 @@ for_window [shell="xwayland"] title_format "%title [XWayland]"
 
 ### Session services
 
-exec waybar
+exec cosmic-settings-daemon
+exec sh -c 'cosmic-panel || waybar'
 exec mako
 exec /usr/lib/polkit-kde-authentication-agent-1
 exec swayidle -w timeout 600 'swaylock -f' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f'

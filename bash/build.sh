@@ -1,24 +1,22 @@
-#!/bin/bash
-# Nicolas Silveira Kagami
-# Bash builder
+#!/usr/bin/env bash
 
-BASEDIR=$(cd `dirname "${BASH_SOURCE[0]}"` && pwd)
-BACKUP_FOLDER="$HOME/.dotfiles_backup"
+set -euo pipefail
 
-BASH_FILE="$BASEDIR/bashrc"
-BASH_LOCATION="$HOME/.bashrc"
+SOURCE_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SOURCE="$SOURCE_DIR/bashrc"
+TARGET="$HOME/.bashrc"
+BACKUP_DIR="$HOME/.dotfiles_backup/bash-$(date +%Y%m%d-%H%M%S)"
 
-if ! [ -d $BACKUP_FOLDER ]
-then
-    mkdir $BACKUP_FOLDER
+if [ -L "$TARGET" ] && [ "$(readlink -f -- "$TARGET")" = "$(readlink -f -- "$SOURCE")" ]; then
+    printf 'Already linked: %s\n' "$TARGET"
+    exit 0
 fi
 
-if [ -f $BASH_FILE ]
-    then
-    if [ -f $BASH_LOCATION ]
-    then
-        echo "bash configuration file detected: Backing up to $BACKUP_FOLDER"
-        mv $BASH_LOCATION $BACKUP_FOLDER/
-    fi
-    sudo ln -f -s $BASH_FILE $BASH_LOCATION
+if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
+    mkdir -p "$BACKUP_DIR"
+    mv -- "$TARGET" "$BACKUP_DIR/bashrc"
+    printf 'Backed up: %s\n' "$BACKUP_DIR/bashrc"
 fi
+
+ln -s -- "$SOURCE" "$TARGET"
+printf 'Linked: %s -> %s\n' "$TARGET" "$SOURCE"
