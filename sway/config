@@ -210,7 +210,7 @@ for_window [shell="xwayland"] title_format "%title [XWayland]"
 ### Session services
 
 exec cosmic-settings-daemon
-exec sh -c 'cosmic-panel || waybar'
+exec cosmic-panel
 exec mako
 exec sh -c 'if [ -x /usr/lib/polkit-kde-authentication-agent-1 ]; then exec /usr/lib/polkit-kde-authentication-agent-1; elif [ -x /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 ]; then exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1; fi'
 exec swayidle -w timeout 600 'swaylock -f' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f'
