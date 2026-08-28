@@ -1,23 +1,26 @@
 configuration {
-matching: "prefix";
+matching: "normal";
 drun-match-fields: "generic";
-modi: "run,drun,window,ssh";
-width: 1800;
-lines: 40;
+modi: "drun,window,ssh,calc";
+width: 40%;
+lines: 10;
 eh: 1;
-padding: 20;
+padding: 10;
 sidebar-mode: false;
-font: "Noto Sans Mono 16";
+font: "Noto Sans Mono 12";
 columns: 1;
-kb-mode-next: "Alt+Tab,Alt+Right";
-kb-mode-previous: "Alt+Shift+Tab,Alt+Left";
+kb-mode-next: "Tab";
+kb-mode-previous: "ISO_Left_Tab";
+kb-row-tab: "";
+kb-element-next: "";
+kb-element-prev: "";
 
 drun-icon-theme: "Cosmic";
 show-icons: true;
 
 color-enabled: true;
 separator-style: "solid";
-fullscreen: true;
+fullscreen: false;
 
   terminal: "alacritty";
 case-sensitive: false;
@@ -31,21 +34,24 @@ ssh-command: "{terminal} -e {ssh-client} {host}";
 parse-hosts: false;
 parse-known-hosts: true;
 
-color-window: "CC404552, CCD3DAE3, CCD3DAE3";
-color-normal: "031d1f21, #c4cbd4, 0031d1f2, #4084d6, #f9f9f9";
-color-urgent: "2c1d1f21, #cc6666, e54b5160, #a54242, #f9f9f9";
-color-active: "2c1d1f21, #65acff, e44b5160, #4491ed, #f9f9f9";
+  calc {
+    calc-command: "wl-copy '{result}'";
+    no-history: true;
+  }
 
 }
 
-@theme "/usr/share/rofi/themes/Arc-Dark.rasi"
+@theme "noctalia.rasi"
+* {
+	font: "Noto Sans Mono 12";
+}
 element-icon { size: 4ch ; }
 element-text { vertical-align: 0.5; }
 listview {
-	lines: 15;
+	lines: 10;
 	columns: 1;
+	fixed-height: true;
 }
 window {
-	width: 50%;
-	border-radius: 10px;
+	width: 40%;
 }

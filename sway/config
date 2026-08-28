@@ -1,17 +1,27 @@
-# Sway compositor with COSMIC shell components.
+# Sway configuration — ported from the Hyprland + Noctalia setup.
+# i3-style tiling: no gaps, no rounding, Alt (Mod1) modifier, minimal.
 
 include /etc/sway/config.d/*
 
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+
 set $mod Mod1
+set $ipc noctalia msg
 set $terminal alacritty
-set $launcher rofi -show drun
-set $browser firefox
-set $files dolphin
-set $calculator gnome-calculator
+set $launcher $ipc panel-toggle launcher
 
-font pango:Noto Sans 16
+# ---------------------------------------------------------------------------
+# Font
+# ---------------------------------------------------------------------------
 
-# COSMIC-like input behavior.
+font pango:Noto Sans 12
+
+# ---------------------------------------------------------------------------
+# Input
+# ---------------------------------------------------------------------------
+
 input type:keyboard {
     xkb_layout br
     xkb_model pc105
@@ -31,104 +41,133 @@ input type:touchpad {
     tap enabled
 }
 
+# ---------------------------------------------------------------------------
+# Focus and mouse behavior
+# ---------------------------------------------------------------------------
+
 focus_follows_mouse yes
 mouse_warping none
 focus_wrapping no
 workspace_auto_back_and_forth no
+popup_during_fullscreen smart
 
-# True i3 containers, with the compact geometry used in COSMIC.
+# ---------------------------------------------------------------------------
+# Geometry: no gaps, no rounding
+# ---------------------------------------------------------------------------
+
 default_orientation auto
 default_border pixel 1
 default_floating_border pixel 1
 gaps inner 0
 gaps outer 0
-smart_borders off
+hide_edge_borders none
 
-# border background text indicator child_border
-client.focused          #63d0df #272727 #f8f8f8 #63d0df #63d0df
-client.focused_inactive #515151 #272727 #c7c7c7 #515151 #515151
-client.unfocused        #343434 #1b1b1b #9b9b9b #343434 #343434
-client.urgent           #e06c75 #272727 #ffffff #e06c75 #e06c75
-client.placeholder      #343434 #1b1b1b #9b9b9b #343434 #343434
-client.background       #1b1b1b
+# ---------------------------------------------------------------------------
+# Window colors (Cachy green active border, Noctalia surfaces)
+#   class               border    background text      indicator child_border
+# ---------------------------------------------------------------------------
 
-# No wallpaper: a plain black desktop on every output.
+client.focused          #82dccc   #1e1e2e   #cdd6f4   #82dccc   #82dccc
+client.focused_inactive #798bb2   #1e1e2e   #a3b4eb   #798bb2   #798bb2
+client.unfocused        #45475a   #1e1e2e   #a3b4eb   #45475a   #45475a
+client.urgent           #f38ba8   #1e1e2e   #11111b   #f38ba8   #313244
+client.placeholder      #313244   #1e1e2e   #a3b4eb   #313244   #313244
+client.background       #1e1e2e
+
+# Noctalia draws the wallpaper; plain black fallback.
 output * bg #000000 solid_color
+# Slightly enlarge the entire desktop consistently, including browser chrome.
+output * scale 1.0
 
 floating_modifier $mod normal
 
-### Window management
+# ---------------------------------------------------------------------------
+# Window management
+# ---------------------------------------------------------------------------
 
-bindsym $mod+q kill
 bindsym $mod+Shift+q kill
-bindsym $mod+g fullscreen toggle
+bindsym $mod+Delete fullscreen toggle
 bindsym $mod+Shift+space floating toggle
-bindsym $mod+space focus mode_toggle
 bindsym $mod+j split toggle
-bindsym $mod+a focus parent
+bindsym $mod+h split horizontal
+bindsym $mod+v split vertical
 bindsym $mod+Tab exec ~/.config/sway/cycle-pane next
 bindsym $mod+Shift+Tab exec ~/.config/sway/cycle-pane prev
 
-# Arrow-key navigation.
+# Focus
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
 bindsym $mod+Right focus right
-bindsym $mod+Shift+Left exec ~/.config/sway/move-pane left
-bindsym $mod+Shift+Down exec ~/.config/sway/move-pane down
-bindsym $mod+Shift+Up exec ~/.config/sway/move-pane up
-bindsym $mod+Shift+Right exec ~/.config/sway/move-pane right
-
-# Current COSMIC ESDF navigation.
-bindsym $mod+s focus left
-bindsym $mod+d focus down
-bindsym $mod+e focus up
+bindsym $mod+e focus left
+bindsym $mod+s focus down
+bindsym $mod+d focus up
 bindsym $mod+f focus right
-bindsym $mod+Shift+s exec ~/.config/sway/move-pane left
-bindsym $mod+Shift+d exec ~/.config/sway/move-pane down
-bindsym $mod+Shift+e exec ~/.config/sway/move-pane up
-bindsym $mod+Shift+f exec ~/.config/sway/move-pane right
 
-# Explicit container controls when automatic restructuring is not enough.
-bindsym $mod+h split horizontal
-bindsym $mod+v split vertical
-bindsym $mod+b splith
-bindsym $mod+n splitv
-bindsym $mod+comma layout stacking
-bindsym $mod+period layout tabbed
-bindsym $mod+slash layout toggle split
+# Move
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+e move left
+bindsym $mod+Shift+s move down
+bindsym $mod+Shift+d move up
+bindsym $mod+Shift+f move right
 
-### Applications
+# ---------------------------------------------------------------------------
+# Applications
+# ---------------------------------------------------------------------------
 
 bindsym $mod+Return exec $terminal
 bindsym $mod+t exec $terminal
 bindsym $mod+r exec $launcher
-bindsym $mod+i exec cosmic-settings
-bindsym $mod+w exec $browser
-bindsym $mod+Shift+r exec $files
-bindsym $mod+c exec $calculator
-bindsym $mod+l exec swaylock --daemonize
-bindsym $mod+x exec pavucontrol
+bindsym $mod+w exec $ipc panel-toggle launcher /w
 
-### Hardware controls
+# Emoji picker
+bindsym Mod4+period exec rofimoji --action copy
 
-bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
-bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-bindsym --locked XF86AudioPlay exec playerctl play-pause
-bindsym --locked XF86AudioPause exec playerctl play-pause
-bindsym --locked XF86AudioNext exec playerctl next
-bindsym --locked XF86AudioPrev exec playerctl previous
-bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+# ---------------------------------------------------------------------------
+# Noctalia shell panels (Super key)
+# ---------------------------------------------------------------------------
 
-### Screenshots
+bindsym Mod4+space exec $ipc panel-toggle launcher
+bindsym Mod4+x exec $ipc panel-toggle control-center
+bindsym Mod4+l exec $ipc session lock
+bindsym Mod4+Escape exec $ipc panel-toggle session
+bindsym $mod+F4 exec $ipc panel-toggle session
+bindsym Mod4+v exec $ipc panel-toggle clipboard
 
-bindsym Print exec grim -g "$(slurp)" - | satty -f -
-bindsym Shift+Print exec grim - | satty -f -
+bindsym $mod+c exec $ipc panel-toggle clipboard
+bindsym $mod+l exec $ipc session lock
+bindsym $mod+comma exec $ipc settings-open
+bindsym $mod+g exec $ipc bar-toggle
 
-### Workspaces
+# ---------------------------------------------------------------------------
+# Hardware controls (Noctalia)
+# ---------------------------------------------------------------------------
+
+bindsym --locked XF86AudioRaiseVolume exec $ipc volume-up
+bindsym --locked XF86AudioLowerVolume exec $ipc volume-down
+bindsym --locked XF86AudioMute exec $ipc volume-mute
+bindsym --locked XF86AudioMicMute exec $ipc mic-mute
+bindsym --locked XF86AudioPlay exec $ipc media toggle
+bindsym --locked XF86AudioPause exec $ipc media toggle
+bindsym --locked XF86AudioNext exec $ipc media next
+bindsym --locked XF86AudioPrev exec $ipc media previous
+bindsym --locked XF86MonBrightnessUp exec $ipc brightness-up
+bindsym --locked XF86MonBrightnessDown exec $ipc brightness-down
+
+# ---------------------------------------------------------------------------
+# Screenshots / color picker
+# ---------------------------------------------------------------------------
+
+bindsym Print exec $ipc screenshot-region
+bindsym $mod+Print exec $ipc screenshot-fullscreen
+bindsym $mod+p exec grim -g "$(slurp -p)" -t ppm - | magick - -format '%[hex:p{0,0}]' info: | wl-copy
+
+# ---------------------------------------------------------------------------
+# Workspaces 1–9
+# ---------------------------------------------------------------------------
 
 set $ws1 1
 set $ws2 2
@@ -139,7 +178,6 @@ set $ws6 6
 set $ws7 7
 set $ws8 8
 set $ws9 9
-set $ws10 10
 
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
@@ -150,9 +188,7 @@ bindsym $mod+6 workspace number $ws6
 bindsym $mod+7 workspace number $ws7
 bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
-bindsym $mod+0 workspace number $ws10
 
-# Move a container and follow it to the destination workspace.
 bindsym $mod+Shift+1 move container to workspace number $ws1; workspace number $ws1
 bindsym $mod+Shift+2 move container to workspace number $ws2; workspace number $ws2
 bindsym $mod+Shift+3 move container to workspace number $ws3; workspace number $ws3
@@ -162,55 +198,39 @@ bindsym $mod+Shift+6 move container to workspace number $ws6; workspace number $
 bindsym $mod+Shift+7 move container to workspace number $ws7; workspace number $ws7
 bindsym $mod+Shift+8 move container to workspace number $ws8; workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9; workspace number $ws9
-bindsym $mod+Shift+0 move container to workspace number $ws10; workspace number $ws10
 
-bindsym Control+$mod+Left workspace prev_on_output
-bindsym Control+$mod+Right workspace next_on_output
-bindsym Control+$mod+Shift+Left move container to workspace prev_on_output; workspace prev_on_output
-bindsym Control+$mod+Shift+Right move container to workspace next_on_output; workspace next_on_output
-
-# COSMIC-style output navigation.
-bindsym Control+$mod+s focus output left
-bindsym Control+$mod+f focus output right
-bindsym Control+$mod+Shift+s move container to output left; focus output left
-bindsym Control+$mod+Shift+f move container to output right; focus output right
-
-# Scratchpad.
-bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+minus scratchpad show
-
-### Resize mode
+# ---------------------------------------------------------------------------
+# Resize mode
+# ---------------------------------------------------------------------------
 
 mode "resize" {
     bindsym Left resize shrink width 40 px
     bindsym Right resize grow width 40 px
     bindsym Up resize shrink height 40 px
     bindsym Down resize grow height 40 px
-    bindsym s resize shrink width 40 px
-    bindsym f resize grow width 40 px
-    bindsym e resize shrink height 40 px
-    bindsym d resize grow height 40 px
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
 bindsym $mod+Control+r mode "resize"
 
-### Session and reload
+# ---------------------------------------------------------------------------
+# Session
+# ---------------------------------------------------------------------------
 
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+Escape exec swaynag -t warning -m 'Exit the Sway session?' -B 'Exit' 'swaymsg exit'
 
-### Window rules
+# ---------------------------------------------------------------------------
+# Window rules
+# ---------------------------------------------------------------------------
 
-for_window [app_id="^(pavucontrol|org.gnome.Calculator|sway-control)$"] floating enable, move position center
-for_window [class="^(Pavucontrol|Gnome-calculator)$"] floating enable, move position center
 for_window [title="(?i)picture.in.picture"] floating enable, sticky enable
 for_window [shell="xwayland"] title_format "%title [XWayland]"
 
-### Session services
+# ---------------------------------------------------------------------------
+# Autostart
+# ---------------------------------------------------------------------------
 
-exec cosmic-settings-daemon
-exec cosmic-panel
-exec mako
-exec sh -c 'if [ -x /usr/lib/polkit-kde-authentication-agent-1 ]; then exec /usr/lib/polkit-kde-authentication-agent-1; elif [ -x /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 ]; then exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1; fi'
-exec swayidle -w timeout 600 'swaylock -f' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f'
+exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+exec noctalia
+exec swayidle -w timeout 600 'noctalia msg session lock' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'noctalia msg session lock'

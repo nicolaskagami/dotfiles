@@ -1,0 +1,8 @@
+# greetd config (installed as /etc/greetd/config.toml)
+
+[terminal]
+vt = "next"
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greeter"

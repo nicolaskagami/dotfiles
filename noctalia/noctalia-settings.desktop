@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Noctalia Settings
+Comment=Configure Noctalia shell settings
+Exec=noctalia msg settings-open
+Icon=noctalia
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=noctalia;settings;configuration;shell;

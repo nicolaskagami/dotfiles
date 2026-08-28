@@ -1,3 +1,6 @@
+[general]
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
 [font]
 # Font size in points
 size = 14.0
@@ -5,7 +8,7 @@ size = 14.0
 [env]
 TERM = "xterm-256color"
 
-[shell]
+[terminal.shell]
 program = "/usr/bin/bash"
 args = ["-l"]
 
@@ -56,3 +59,5 @@ blue    = "#7aa6da"
 magenta = "#c397d8"
 cyan    = "#70c0b1"
 white   = "#eaeaea"
+
+[terminal]

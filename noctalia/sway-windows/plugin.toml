@@ -1,0 +1,14 @@
+id = "local/sway-windows"
+name = "Sway Windows"
+version = "1.0.0"
+plugin_api = 13
+author = "local"
+license = "MIT"
+description = "Native Noctalia launcher provider for real Sway windows."
+
+[[launcher_provider]]
+id = "windows"
+entry = "windows.luau"
+prefix = "w"
+glyph = "app-window"
+include_in_global_search = false

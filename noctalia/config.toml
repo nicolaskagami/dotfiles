@@ -1,0 +1,200 @@
+[accessibility]
+ui_scale = 1.25
+
+[bar.default]
+center = [ "clock" ]
+concave_edge_corners = false
+end = [ "tray", "notifications", "network", "volume", "temp", "sysmon_2", "sysmon_3", "battery", "media", "session" ]
+margin_edge = 0
+margin_ends = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+start = [ "workspaces" ]
+thickness = 44
+
+[shell]
+clipboard_image_action_command = "satty -f -"
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+    privilege_command = "pkexec"
+
+    [shell.panel]
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.screenshot]
+    copy_to_clipboard = false
+    pipe_command = "satty -f -"
+    pipe_to_command = true
+    save_to_file = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[shell.launcher]
+categories = false
+
+    [shell.launcher.providers.windows]
+    global = true
+
+    [shell.launcher.dmenu.entry.ssh]
+    command = "awk '/^Host /{print $2}' ~/.ssh/config 2>/dev/null || true"
+    exec = "alacritty -e ssh {selection}"
+    prefix = "ssh"
+    glyph = "terminal"
+    global = true
+
+    [shell.launcher.dmenu.entry.web]
+    prefix = "web"
+    label = "Web Search"
+    glyph = "world"
+    freeform = true
+    exec = "xdg-open 'https://duckduckgo.com/?q={query}'"
+    global = false
+
+    [shell.launcher.dmenu.entry.gh]
+    prefix = "gh"
+    label = "GitHub"
+    glyph = "brand-github"
+    freeform = true
+    exec = "xdg-open 'https://github.com/search?q={query}'"
+    global = false
+
+[plugins]
+enabled = [ "local/sway-windows" ]
+
+[system.monitor]
+gpu_poll_seconds = 2
+
+[theme]
+mode = "dark"
+source = "builtin"
+
+    [theme.templates]
+    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "qt" ]
+
+    [theme.templates.user.rofi]
+    input_path = "$XDG_CONFIG_HOME/noctalia/templates/rofi.rasi"
+    output_path = "$XDG_CONFIG_HOME/rofi/noctalia.rasi"
+
+[widget.clock]
+color = "secondary"
+format = "{:%b %d, %H:%M}"
+scale = 0.85
+
+[widget.launcher]
+color = "secondary"
+scale = 0.9
+
+[widget.media]
+hide_when_no_media = true
+scale = 0.9
+title_scroll = "on_hover"
+
+[widget.network]
+color = "secondary"
+scale = 0.9
+show_label = false
+
+[widget.notifications]
+color = "secondary"
+scale = 0.9
+
+[widget.session]
+color = "error"
+scale = 0.9
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.temp]
+color = "secondary"
+scale = 0.9
+show_value = false
+
+[widget.sysmon_2]
+color = "secondary"
+glyph = "gpu-usage"
+scale = 0.9
+show_value = false
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.sysmon_3]
+color = "secondary"
+glyph = "cpu-2"
+scale = 0.9
+show_value = false
+stat = "ram_used"
+type = "sysmon"
+
+[widget.battery]
+color = "secondary"
+scale = 0.9
+show_label = false
+display_mode = "glyph"
+
+[widget.tray]
+capsule = true
+capsule_fill = "on_secondary"
+scale = 0.9
+
+[widget.volume]
+color = "secondary"
+scale = 0.9
+show_label = false
+
+[widget.workspaces]
+active_pill_size = 1.0
+capsule = false
+capsule_radius = 0
+empty_color = "surface"
+focused_color = "secondary"
+hide_when_empty = false
+inactive_pill_size = 1.0
+label_source = "id"
+labels_only_when_occupied = false
+occupied_color = "surface"
+pill_scale = 1.0
+scale = 1.0
+show_labels = true
+style = "regular"

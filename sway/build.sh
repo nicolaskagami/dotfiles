@@ -41,6 +41,8 @@ link_item "$DOTFILES_DIR/alacritty/alacritty.toml" "$HOME/.config/alacritty/alac
 link_item "$DOTFILES_DIR/mako/config" "$HOME/.config/mako/config"
 link_item "$DOTFILES_DIR/swaylock/config" "$HOME/.config/swaylock/config"
 link_item "$DOTFILES_DIR/xdg-desktop-portal/sway-portals.conf" "$HOME/.config/xdg-desktop-portal/sway-portals.conf"
+link_item "$DOTFILES_DIR/chrome/chrome-flags.conf" "$HOME/.config/chrome-flags.conf"
+link_item "$DOTFILES_DIR/environment/10-environment.conf" "$HOME/.config/environment.d/10-environment.conf"
 
 if [ "$BACKUP_CREATED" = true ]; then
     printf 'Backups saved under: %s\n' "$BACKUP_DIR"

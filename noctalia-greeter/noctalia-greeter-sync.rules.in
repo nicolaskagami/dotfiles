@@ -1,0 +1,12 @@
+// Allow only the active local desktop user to apply Noctalia's staged
+// appearance data to the login greeter without another password prompt.
+polkit.addRule(function(action, subject) {
+    if (
+        action.id === "org.noctalia.greeter.apply-appearance" &&
+        subject.user === "@NOCTALIA_SYNC_USER@" &&
+        subject.local &&
+        subject.active
+    ) {
+        return polkit.Result.YES;
+    }
+});
