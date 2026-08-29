@@ -1,5 +1,5 @@
 -- ~/.config/nvim/init.lua
--- Neovim 0.11+ config for illumos.
+-- Neovim 0.10+ config for illumos and Linux.
 -- Design rules: pure-Lua plugins only, no mason.nvim, no prebuilt-binary
 -- downloads. External tools you install yourself (pkgsrc / rustup / cargo):
 --   rust-analyzer   -> rustup component add rust-analyzer
@@ -45,6 +45,9 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     'git', 'clone', '--filter=blob:none', '--branch=stable',
     'https://github.com/folke/lazy.nvim.git', lazypath,
   })
+  if vim.v.shell_error ~= 0 then
+    error('Could not install lazy.nvim; check Git and network access')
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
@@ -304,14 +307,13 @@ require('lazy').setup({
 })
 
 -------------------------------------------------------------------------
--- LSP: rust-analyzer via Neovim 0.11 native config (no lspconfig, no mason)
+-- LSP: rust-analyzer through Neovim's native client (no lspconfig, no mason)
 -------------------------------------------------------------------------
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-vim.lsp.config('rust_analyzer', {
+local rust_analyzer = {
   cmd = { 'rust-analyzer' },      -- must be on $PATH (rustup component)
   filetypes = { 'rust' },
-  root_markers = { 'Cargo.toml', '.git' },
   capabilities = capabilities,
   settings = {
     ['rust-analyzer'] = {
@@ -323,8 +325,23 @@ vim.lsp.config('rust_analyzer', {
       },
     },
   },
-})
-vim.lsp.enable('rust_analyzer')
+}
+
+if vim.lsp.config then
+  rust_analyzer.root_markers = { 'Cargo.toml', '.git' }
+  vim.lsp.config('rust_analyzer', rust_analyzer)
+  vim.lsp.enable('rust_analyzer')
+else
+  -- Neovim 0.10 (Debian Trixie): start the same native client per Rust buffer.
+  vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'rust',
+    callback = function(ev)
+      rust_analyzer.root_dir = vim.fs.root(ev.buf, { 'Cargo.toml', '.git' })
+        or vim.fn.getcwd()
+      vim.lsp.start(rust_analyzer, { bufnr = ev.buf })
+    end,
+  })
+end
 
 -- Track whether any LSP work (rust-analyzer indexing, cargo check, ...) is
 -- in flight, so navigation can wait instead of returning empty results.
@@ -419,5 +436,7 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Diagnostic
 -------------------------------------------------------------------------
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<cr>')
 vim.api.nvim_create_autocmd('TextYankPost', {
-  callback = function() vim.hl.on_yank() end,
+  callback = function()
+    if vim.hl then vim.hl.on_yank() else vim.highlight.on_yank() end
+  end,
 })

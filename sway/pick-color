@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v magick >/dev/null 2>&1; then
+    grim -g "$(slurp -p)" -t ppm - | magick - -format '%[hex:p{0,0}]' info: | wl-copy
+else
+    grim -g "$(slurp -p)" -t ppm - | convert - -format '%[hex:p{0,0}]' info: | wl-copy
+fi

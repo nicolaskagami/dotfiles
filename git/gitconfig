@@ -1,0 +1,7 @@
+[user]
+    name = Nicolas Kagami
+    email = nicolaskagami@gmail.com
+[color]
+    ui = true
+[push]
+    default = simple

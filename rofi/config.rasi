@@ -41,7 +41,7 @@ parse-known-hosts: true;
 
 }
 
-@theme "noctalia.rasi"
+@theme "arc-dark.rasi"
 * {
 	font: "Noto Sans Mono 12";
 }

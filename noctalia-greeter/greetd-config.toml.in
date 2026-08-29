@@ -1,0 +1,6 @@
+[terminal]
+vt = "next"
+
+[default_session]
+command = "@SESSION_COMMAND@"
+user = "greeter"
