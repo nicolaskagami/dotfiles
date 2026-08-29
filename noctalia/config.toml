@@ -123,6 +123,13 @@ shortcut = "3"
 variant = "default"
 
 [[shell.session.actions]]
+action = "suspend"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "6"
+variant = "default"
+
+[[shell.session.actions]]
 action = "reboot"
 countdown_seconds = 0.0
 enabled = true
