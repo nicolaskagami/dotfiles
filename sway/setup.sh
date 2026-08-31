@@ -39,3 +39,5 @@ link move-pane .config/sway/move-pane
 link cycle-pane .config/sway/cycle-pane
 link pick-color .config/sway/pick-color
 link xdg-desktop-portal.conf .config/xdg-desktop-portal/sway-portals.conf
+
+"$SETUP_DIR/noctalia-ipc/setup.sh"

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -u
+
+native_client=${1:-"$HOME/.local/bin/noctalia-msg"}
+
+if [ -z "$native_client" ] || [ ! -x "$native_client" ]; then
+    printf 'Noctalia IPC smoke test failed: native client is missing or not executable.\n' >&2
+    exit 1
+fi
+
+if ! command -v noctalia >/dev/null 2>&1; then
+    printf 'Noctalia IPC smoke test deferred: noctalia is not installed.\n' >&2
+    exit 2
+fi
+
+if ! official_status=$(noctalia msg status 2>/dev/null); then
+    printf 'Noctalia IPC smoke test deferred: the Noctalia shell is not running.\n' >&2
+    exit 2
+fi
+
+if ! native_status=$("$native_client" status 2>/dev/null); then
+    printf 'Noctalia IPC smoke test failed: the native client could not query the running shell.\n' >&2
+    exit 1
+fi
+
+if [ "$native_status" != "$official_status" ]; then
+    printf 'Noctalia IPC smoke test failed: native and official responses differ.\n' >&2
+    exit 1
+fi
+
+printf 'Noctalia IPC smoke test passed: native and official responses match.\n'

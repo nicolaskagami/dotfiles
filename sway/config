@@ -8,7 +8,9 @@ include /etc/sway/config.d/*
 # ---------------------------------------------------------------------------
 
 set $mod Mod1
+# Safe default; noctalia-ipc/setup.sh selects a tested native override.
 set $ipc noctalia msg
+include ~/.config/sway/noctalia-ipc.conf
 set $terminal alacritty
 set $launcher $ipc panel-toggle launcher
 
