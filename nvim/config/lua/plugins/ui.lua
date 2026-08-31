@@ -101,8 +101,17 @@ return {
     'MeanderingProgrammer/render-markdown.nvim',
     ft = { 'markdown' },
     cmd = 'RenderMarkdown',
-    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
-    opts = { pipe_table = { preset = 'round', cell = 'padded' } },
+    dependencies = { 'nvim-tree/nvim-web-devicons' },
+    opts = {
+      -- Keep the rendered document visually stable as the cursor moves. Insert
+      -- mode still reveals the source, which is much less confusing to edit.
+      anti_conceal = { enabled = false },
+      pipe_table = {
+        preset = 'round',
+        cell = 'trimmed',
+        padding = 0,
+      },
+    },
     keys = {
       { '<leader>mt', '<cmd>RenderMarkdown toggle<cr>', desc = 'Toggle Markdown rendering' },
       { '<leader>mp', '<cmd>RenderMarkdown preview<cr>', desc = 'Markdown preview mode' },

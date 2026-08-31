@@ -1,34 +1,33 @@
 local project = require('config.project')
+local treesitter = require('config.treesitter')
 
 return {
   {
     'nvim-treesitter/nvim-treesitter',
+    -- Lazy merges identical repository URLs. The equivalent URL without the
+    -- .git suffix deliberately keeps this checkout separate from main below.
+    url = 'https://github.com/nvim-treesitter/nvim-treesitter',
+    name = 'nvim-treesitter-legacy',
     branch = 'master',
-    build = ':TSUpdate',
-    config = function()
-      require('nvim-treesitter.install').compilers = { 'gcc', 'cc' }
-      require('nvim-treesitter.install').prefer_git = true
-      require('nvim-treesitter.configs').setup({
-        ensure_installed = {
-          'rust', 'toml', 'lua', 'vim', 'vimdoc', 'markdown', 'markdown_inline', 'c',
-        },
-        highlight = { enable = true },
-        indent = { enable = true },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = '<C-Space>',
-            node_incremental = '<C-Space>',
-            node_decremental = '<BS>',
-          },
-        },
-      })
-    end,
+    commit = treesitter.legacy_commit,
+    lazy = treesitter.modern,
+    build = not treesitter.modern and ':TSUpdate' or nil,
+    config = treesitter.setup_legacy,
+  },
+
+  {
+    'nvim-treesitter/nvim-treesitter',
+    name = 'nvim-treesitter-modern',
+    branch = 'main',
+    commit = treesitter.modern_commit,
+    lazy = not treesitter.modern,
+    build = treesitter.modern and ':TSUpdate' or nil,
+    config = treesitter.setup_modern,
   },
 
   {
     'nvim-telescope/telescope.nvim',
-    branch = '0.1.x',
+    version = '^0.2.0',
     dependencies = {
       'nvim-lua/plenary.nvim',
       'nvim-telescope/telescope-ui-select.nvim',

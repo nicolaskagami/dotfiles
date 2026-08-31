@@ -1,8 +1,16 @@
 # Neovim configuration
 
-This is a source-installed, lockfile-pinned configuration for Neovim 0.11+
-on Linux and illumos. It deliberately avoids Mason and downloaded prebuilt
-binaries; external tools come from Rustup, IPS/pkgsrc, Cargo, or the system.
+This is a source-installed configuration for Neovim 0.11 and 0.12 on Linux
+and illumos. Plugin revisions managed by Lazy are pinned in `lazy-lock.json`;
+Lazy itself is the small bootstrap exception and follows its stable branch.
+The configuration deliberately avoids Mason and downloaded prebuilt binaries.
+
+Treesitter selects its frozen legacy branch on Neovim 0.11 and its rewritten
+branch on 0.12. Their revisions are pinned explicitly in
+`config/lua/config/treesitter.lua`; the rest of the configuration is shared.
+Both plugin branches remain installed, but only the compatible one enters the
+runtime. The 0.12 parser and query directory is also isolated, so alternating
+between the two Neovim versions does not cause plugin or parser churn.
 
 ## Layout
 
@@ -12,26 +20,31 @@ binaries; external tools come from Rustup, IPS/pkgsrc, Cargo, or the system.
   language definitions, generic LSP behavior, and Rust-specific tooling.
 - `config/lua/plugins/` groups plugin declarations by editor, Git, and UI
   responsibilities. Plugins do not get one file each.
-- `config/lazy-lock.json` pins every plugin revision.
-- `WORKFLOWS.md` is the user-facing comparison and key reference.
+- `config/lazy-lock.json` pins plugin revisions managed by Lazy.
+- `KEYMAPS.md` is the compact user-facing key reference.
 
 Project-wide editor workflows prefer the Git root and fall back to
 `Cargo.toml`. Rust tooling separately prefers the nearest `Cargo.toml`.
 
 ## Setup and checks
 
-Run `./setup.sh` to link the configuration, then open Neovim. To verify an
-existing installation without opening the UI:
+Run `./setup.sh` to install Neovim, Git, ripgrep, and native plugin build tools,
+then link the configuration. Neovim 0.12 additionally needs tree-sitter-cli
+0.26.1 or newer; on illumos the setup uses Cargo to install it. A C compiler
+must already be exposed there as `gcc` or `cc`. Rustup and rust-analyzer remain
+toolchain-managed; `fd` is optional. To verify an existing installation
+without opening the UI:
 
 ```sh
 ./test.sh
 ```
 
-Set `NVIM=/path/to/nvim` to check a specific Neovim build. On Helios, also run
-the optional Rust integration test against any crate:
+Set `NVIM=/path/to/nvim` to check a specific Neovim build. Run it once with a
+0.11 binary and once with a 0.12 binary when changing compatibility code. On
+illumos, also run the optional Rust integration test against any crate:
 
 ```sh
-./test-rust.sh ~/poptrie/tests/tests.rs
+./test-rust.sh path/to/crate/src/lib.rs
 ```
 
 Inside Neovim, `:ConfigDoctor` checks external dependencies and gives install
@@ -49,3 +62,10 @@ vim.lsp.config('rust_analyzer', {
   cmd = { 'cargo', 'xtask', 'rust-analyzer' },
 })
 ```
+
+## Updating
+
+Use `:Lazy update`, review the resulting `config/lazy-lock.json` changes, then
+run `./test.sh`. Treesitter's two fixed revisions are updated in
+`config/lua/config/treesitter.lua`. When Rust tooling changed, also run
+`./test-rust.sh` against a real crate before committing.

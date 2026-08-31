@@ -53,7 +53,7 @@ function M.setup(capabilities)
     settings = vim.deepcopy(language.settings),
   }
 
-  -- Project-local config may replace cmd with a Hubris/Oxide wrapper. Only
+  -- Project-local config may replace cmd with a project-specific wrapper. Only
   -- apply the rustup proxy check to our ordinary `rust-analyzer` command.
   local function uses_standard_command()
     local resolved = vim.lsp.config['rust_analyzer']

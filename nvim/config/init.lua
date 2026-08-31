@@ -1,10 +1,12 @@
 -- Neovim 0.11+ configuration for illumos and Linux.
 --
--- Plugins are installed from source and pinned in lazy-lock.json. External
+-- Plugins are installed from source and pinned in lazy-lock.json, except for
+-- the lazy.nvim bootstrap itself, which follows its stable branch. External
 -- tools remain explicit system/toolchain dependencies:
 --   rust-analyzer   -> rustup component add rust-analyzer
 --   ripgrep (rg)    -> pkgin in ripgrep   (or: cargo install ripgrep)
 --   fd (optional)   -> pkgin in fd-find   (or: cargo install fd-find)
+--   tree-sitter CLI -> Neovim 0.12 Treesitter parser builds
 --   gcc + make      -> Treesitter parsers and telescope-fzf-native
 
 -- Resolve this file's real directory so modules and the lockfile live beside
@@ -28,11 +30,14 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
-  { import = 'plugins.editor' },
-  { import = 'plugins.git' },
-  { import = 'plugins.ui' },
-}, {
+-- Load the specs before Lazy normalizes runtimepath. This matters when this
+-- file is symlinked into ~/.config/nvim and during Lazy's install-time reload.
+local plugins = {}
+for _, module in ipairs({ 'plugins.editor', 'plugins.git', 'plugins.ui' }) do
+  vim.list_extend(plugins, require(module))
+end
+
+require('lazy').setup(plugins, {
   lockfile = config_dir .. '/lazy-lock.json',
   rocks = { enabled = false },
 })

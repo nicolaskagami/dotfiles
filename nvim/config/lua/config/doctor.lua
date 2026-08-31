@@ -7,10 +7,22 @@ local function any_executable(commands)
   return false
 end
 
+local function tree_sitter_cli()
+  if vim.fn.executable('tree-sitter') == 0 then return false end
+  local result = vim.system({ 'tree-sitter', '--version' }, { text = true }):wait()
+  local version = result.code == 0 and result.stdout:match('(%d+%.%d+%.%d+)') or nil
+  if not version then return false end
+  local major, minor, patch = version:match('^(%d+)%.(%d+)%.(%d+)$')
+  major, minor, patch = tonumber(major), tonumber(minor), tonumber(patch)
+  local ok = major > 0 or minor > 26 or (minor == 26 and patch >= 1)
+  return ok, version
+end
+
 function M.report()
   local languages = require('config.languages')
   local sysname = (vim.uv or vim.loop).os_uname().sysname
   local make = sysname == 'SunOS' and 'gmake' or 'make'
+  local modern_treesitter = vim.fn.has('nvim-0.12') == 1
   local checks = {
     {
       label = 'Neovim 0.11+',
@@ -64,10 +76,21 @@ function M.report()
     },
   }
 
+  if modern_treesitter then
+    local ok, version = tree_sitter_cli()
+    table.insert(checks, 5, {
+      label = 'tree-sitter CLI',
+      ok = ok,
+      found = version,
+      required = true,
+      hint = 'install tree-sitter-cli 0.26.1+ (cargo install tree-sitter-cli --locked)',
+    })
+  end
+
   local lines = { 'Neovim configuration doctor' }
   local missing_required = 0
   for _, check in ipairs(checks) do
-    local ok, found = check.ok, nil
+    local ok, found = check.ok, check.found
     if ok == nil then ok, found = any_executable(check.commands) end
     local kind = check.required and 'required' or 'optional'
     if ok then
