@@ -1,7 +1,35 @@
 [user]
     name = Nicolas Kagami
-    email = nicolaskagami@gmail.com
-[color]
-    ui = true
+	email = nicolaskagami@gmail.com
+[core]
+    editor = nvim
+    pager = delta
+[column]
+    ui = auto
+[branch]
+    sort = -committerdate
+[interactive]
+    diffFilter = delta --color-only
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+[delta]
+    side-by-side = true
+    line-numbers = true
+[safe]
+	directory = /home/nicolas/workspace/tofino-sde/
+	directory = /home/nicolas/workspace/662/omicron
+	directory = /home/nicolas/workspace/662/maghemite
+	directory = /home/nicolas/workspace/662/dendrite
+	directory = /home/nicolas/workspace/662/opte
+	directory = /home/nicolas/workspace/662/sidecar-lite
 [push]
-    default = simple
+	autoSetupRemote = true
+[url "git@github.com:"]
+    insteadOf = gh:
+[url "git@github.com:nicolaskagami/"]
+    insteadOf = nsk:
+[url "git@github.com:oxidecomputer/"]
+    insteadOf = ox:
