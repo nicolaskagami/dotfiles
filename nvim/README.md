@@ -8,9 +8,9 @@ The configuration deliberately avoids Mason and downloaded prebuilt binaries.
 Treesitter selects its frozen legacy branch on Neovim 0.11 and its rewritten
 branch on 0.12. Their revisions are pinned explicitly in
 `config/lua/config/treesitter.lua`; the rest of the configuration is shared.
-Both plugin branches remain installed, but only the compatible one enters the
-runtime. The 0.12 parser and query directory is also isolated, so alternating
-between the two Neovim versions does not cause plugin or parser churn.
+Only the compatible branch is registered with Lazy. The 0.12 parser and query
+directory is also isolated, so alternating between the two Neovim versions
+does not cause plugin or parser churn.
 
 ## Layout
 
@@ -30,10 +30,17 @@ Project-wide editor workflows prefer the Git root and fall back to
 
 Run `./setup.sh` to install Neovim, Git, ripgrep, and native plugin build tools,
 then link the configuration. Neovim 0.12 additionally needs tree-sitter-cli
-0.26.1 or newer; on illumos the setup uses Cargo to install it. A C compiler
-must already be exposed there as `gcc` or `cc`. Rustup and rust-analyzer remain
-toolchain-managed; `fd` is optional. To verify an existing installation
-without opening the UI:
+0.26.1 or newer; the setup uses Cargo when it is available because older Linux
+releases may package an incompatible version. A C compiler must already be
+exposed on illumos as `gcc` or `cc`. Rustup and rust-analyzer remain
+toolchain-managed; `fd` is optional. To verify an existing installation without
+opening the UI:
+
+Clipboard selection is runtime-based rather than desktop-based. Wayland uses
+`wl-clipboard` (installed by `setup.sh` on Linux), a true X11 session uses
+`xsel` or `xclip`, and terminal-only sessions can use tmux or OSC 52. If none is
+available, Neovim falls back to error-free internal registers and
+`:ConfigDoctor` reports the missing optional integration.
 
 ```sh
 ./test.sh

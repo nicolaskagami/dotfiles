@@ -19,6 +19,7 @@ local function tree_sitter_cli()
 end
 
 function M.report()
+  local clipboard = require('config.clipboard')
   local languages = require('config.languages')
   local sysname = (vim.uv or vim.loop).os_uname().sysname
   local make = sysname == 'SunOS' and 'gmake' or 'make'
@@ -71,8 +72,9 @@ function M.report()
     },
     {
       label = 'system clipboard',
-      ok = vim.fn.has('clipboard') == 1,
-      hint = 'optional over SSH; install a clipboard provider locally',
+      ok = clipboard.system,
+      found = clipboard.system and clipboard.provider or nil,
+      hint = clipboard.hint,
     },
   }
 

@@ -11,6 +11,7 @@ end
 
 for _, module in ipairs({
   'config.options',
+  'config.clipboard',
   'config.languages',
   'config.project',
   'config.treesitter',
@@ -30,7 +31,6 @@ local inactive_treesitter = vim.fn.has('nvim-0.12') == 1
     and 'nvim-treesitter-legacy' or 'nvim-treesitter-modern'
 for _, plugin in ipairs({
   active_treesitter,
-  inactive_treesitter,
   'telescope.nvim',
   'gitsigns.nvim',
   'nvim-cmp',
@@ -42,12 +42,16 @@ for _, plugin in ipairs({
   assert(plugins[plugin], 'missing plugin spec: ' .. plugin)
 end
 assert(plugins[active_treesitter]._.loaded, 'compatible Treesitter branch was not loaded')
-assert(not plugins[inactive_treesitter]._.loaded,
-  'incompatible Treesitter branch entered runtimepath')
+assert(not plugins[inactive_treesitter], 'incompatible Treesitter branch was registered')
 
 local treesitter = require('config.treesitter')
 assert(treesitter.modern == (vim.fn.has('nvim-0.12') == 1),
   'selected the wrong Treesitter API')
+
+local clipboard = require('config.clipboard')
+assert(clipboard.provider, 'clipboard provider selection did not run')
+assert(vim.tbl_contains(vim.opt.clipboard:get(), 'unnamedplus'),
+  'ordinary operations should use the selected clipboard provider')
 
 local markdown = plugins['render-markdown.nvim'].opts
 assert(markdown.anti_conceal.enabled == false,

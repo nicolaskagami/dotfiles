@@ -15,6 +15,11 @@ setup rg \
     --pacman "ripgrep" \
     --apt "ripgrep" \
     --pkgin "ripgrep"
+if [ "$(uname -s)" = Linux ]; then
+    setup wl-copy \
+        --pacman "wl-clipboard" \
+        --apt "wl-clipboard"
+fi
 
 tree_sitter_cli_ok() {
     command -v tree-sitter >/dev/null 2>&1 &&
@@ -29,21 +34,16 @@ tree_sitter_cli_ok() {
 
 if nvim --headless --clean \
     "+lua vim.cmd.cquit(vim.fn.has('nvim-0.12') == 1 and 0 or 1)"; then
-    if [ "$(uname -s)" = SunOS ]; then
-        if ! tree_sitter_cli_ok; then
-            if ! command -v cargo >/dev/null 2>&1; then
-                printf 'Neovim 0.12 requires tree-sitter-cli 0.26.1+; install it with Cargo.\n' >&2
-                exit 1
-            fi
-            cargo install tree-sitter-cli --locked
-        fi
-    else
+    if ! tree_sitter_cli_ok && command -v cargo >/dev/null 2>&1; then
+        cargo install tree-sitter-cli --locked
+    fi
+    if ! tree_sitter_cli_ok && [ "$(uname -s)" != SunOS ]; then
         setup tree-sitter \
             --pacman "tree-sitter-cli" \
             --apt "tree-sitter-cli"
     fi
     if ! tree_sitter_cli_ok; then
-        printf 'Neovim 0.12 requires tree-sitter-cli 0.26.1 or newer.\n' >&2
+        printf 'Neovim 0.12 requires tree-sitter-cli 0.26.1 or newer; install it with Cargo.\n' >&2
         exit 1
     fi
 fi

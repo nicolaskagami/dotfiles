@@ -29,9 +29,10 @@ function M.setup()
   o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
   o.foldlevel = 99
   o.foldlevelstart = 99
-  o.clipboard = 'unnamedplus'
   o.exrc = true
   o.sessionoptions = { 'buffers', 'curdir', 'folds', 'help', 'tabpages', 'winsize' }
+
+  require('config.clipboard').setup()
 end
 
 return M

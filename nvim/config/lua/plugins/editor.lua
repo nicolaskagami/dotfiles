@@ -1,29 +1,17 @@
 local project = require('config.project')
 local treesitter = require('config.treesitter')
 
-return {
-  {
-    'nvim-treesitter/nvim-treesitter',
-    -- Lazy merges identical repository URLs. The equivalent URL without the
-    -- .git suffix deliberately keeps this checkout separate from main below.
-    url = 'https://github.com/nvim-treesitter/nvim-treesitter',
-    name = 'nvim-treesitter-legacy',
-    branch = 'master',
-    commit = treesitter.legacy_commit,
-    lazy = treesitter.modern,
-    build = not treesitter.modern and ':TSUpdate' or nil,
-    config = treesitter.setup_legacy,
-  },
+local treesitter_plugin = {
+  'nvim-treesitter/nvim-treesitter',
+  name = treesitter.modern and 'nvim-treesitter-modern' or 'nvim-treesitter-legacy',
+  branch = treesitter.modern and 'main' or 'master',
+  commit = treesitter.modern and treesitter.modern_commit or treesitter.legacy_commit,
+  build = ':TSUpdate',
+  config = treesitter.modern and treesitter.setup_modern or treesitter.setup_legacy,
+}
 
-  {
-    'nvim-treesitter/nvim-treesitter',
-    name = 'nvim-treesitter-modern',
-    branch = 'main',
-    commit = treesitter.modern_commit,
-    lazy = not treesitter.modern,
-    build = treesitter.modern and ':TSUpdate' or nil,
-    config = treesitter.setup_modern,
-  },
+return {
+  treesitter_plugin,
 
   {
     'nvim-telescope/telescope.nvim',

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Alacritty
+Comment=A fast, cross-platform terminal emulator
+TryExec=alacritty
+Exec=alacritty
+Icon=Alacritty
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=terminal;console;shell;commandline;
+StartupNotify=true
+StartupWMClass=Alacritty
