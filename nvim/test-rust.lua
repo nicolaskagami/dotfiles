@@ -21,6 +21,28 @@ assert(vim.wait(30000, function() return #rust_clients() == 1 end, 100),
   'rust-analyzer did not attach')
 assert(format_hooks() == 1, 'expected one Rust format-on-save hook before restart')
 
+-- Navigation into rust-src must reuse this project's analyzer. Starting one
+-- rooted at std/alloc runs stable Cargo against nightly-only manifests.
+local project_client = rust_clients()[1]
+local sysroot = vim.system({ 'rustc', '--print', 'sysroot' }, {
+  cwd = project_client.config.root_dir,
+  text = true,
+}):wait()
+assert(sysroot.code == 0, 'could not locate rust-src for the navigation test')
+for _, crate in ipairs({ 'std', 'alloc' }) do
+  local source = vim.fs.joinpath(vim.trim(sysroot.stdout),
+    'lib/rustlib/src/rust/library', crate, 'src/lib.rs')
+  assert(vim.fn.filereadable(source) == 1, 'rust-src is required for the navigation test')
+  vim.cmd.edit(vim.fn.fnameescape(source))
+  assert(vim.wait(3000, function()
+    local clients = rust_clients()
+    return #clients == 1 and clients[1].id == project_client.id
+  end, 50), 'library navigation did not reuse the project analyzer: ' .. crate)
+  assert(#vim.lsp.get_clients({ name = 'rust_analyzer' }) == 1,
+    'library navigation started an extra analyzer')
+end
+vim.cmd.edit(vim.fn.fnameescape(rust_file))
+
 local old_client = rust_clients()[1].id
 vim.cmd.LspRestart()
 assert(vim.wait(30000, function()

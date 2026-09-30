@@ -25,6 +25,9 @@ does not cause plugin or parser churn.
 
 Project-wide editor workflows prefer the Git root and fall back to
 `Cargo.toml`. Rust tooling separately prefers the nearest `Cargo.toml`.
+Navigation into Rust's standard library or downloaded Cargo dependencies
+reuses the active project's analyzer instead of launching another server for
+the library. Open a project first to get LSP navigation in those sources.
 
 ## Setup and checks
 
@@ -48,7 +51,9 @@ available, Neovim falls back to error-free internal registers and
 
 Set `NVIM=/path/to/nvim` to check a specific Neovim build. Run it once with a
 0.11 binary and once with a 0.12 binary when changing compatibility code. On
-illumos, also run the optional Rust integration test against any crate:
+illumos, also run the optional Rust integration test against any crate. It
+requires the toolchain's `rust-src` component and checks navigation into
+`std` and `alloc`, analyzer restart, and project-specific commands:
 
 ```sh
 ./test-rust.sh path/to/crate/src/lib.rs

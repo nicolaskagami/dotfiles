@@ -3,6 +3,8 @@ local M = {}
 function M.setup(capabilities)
   local language = require('config.languages').rust_analyzer
   local project = require('config.project')
+  local library = require('config.rust_library')
+  library.setup()
   local probes = {}
 
   local function command_output(result)
@@ -62,6 +64,7 @@ function M.setup(capabilities)
   end
 
   rust_analyzer.root_dir = function(bufnr, on_dir)
+    if library.attach(bufnr) then return end
     local root = project.rust_root(bufnr, language.root_markers)
     if not uses_standard_command() then
       on_dir(root)
@@ -81,6 +84,7 @@ function M.setup(capabilities)
     group = missing_group,
     pattern = 'rust',
     callback = function(ev)
+      if library.contains(vim.api.nvim_buf_get_name(ev.buf)) then return end
       if not uses_standard_command() or vim.fn.executable(language.executable) == 1 then return end
       local root = project.rust_root(ev.buf, language.root_markers)
       if probes[root] then return end

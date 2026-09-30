@@ -1,12 +1,39 @@
-# ~/.bashrc: executed by bash(1) for non-login shells.
-# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
-# for examples
-alias yoump3='youtube-dl -f bestaudio --extract-audio --audio-format mp3 -o "%(title)s.%(ext)s"'
+# Shared interactive Bash configuration for Linux and illumos.
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
       *) return;;
 esac
+# Keep user tools available in both login and non-login interactive shells.
+pathprepend() {
+    local directory
+    for directory in "$@"; do
+        case ":$PATH:" in
+            *":$directory:"*) ;;
+            *) [ ! -d "$directory" ] || PATH="$directory${PATH:+:$PATH}" ;;
+        esac
+    done
+}
+pathappend() {
+    local directory
+    for directory in "$@"; do
+        case ":$PATH:" in
+            *":$directory:"*) ;;
+            *) [ ! -d "$directory" ] || PATH="${PATH:+$PATH:}$directory" ;;
+        esac
+    done
+}
+if [ "$(uname -s)" = SunOS ]; then
+    pathappend /usr/sfw/bin /opt/csw/bin /opt/local/sbin /opt/local/bin
+    pathappend /sbin /usr/sbin /usr/xpg4/bin
+    pathprepend /usr/bin /usr/gnu/bin
+fi
+[ ! -r "$HOME/.cargo/env" ] || . "$HOME/.cargo/env"
+pathprepend "$HOME/.local/bin" "$HOME/bin"
+export PATH
+
+alias yoump3='youtube-dl -f bestaudio --extract-audio --audio-format mp3 -o "%(title)s.%(ext)s"'
+
 ## EXTRACT FUNCTION ## | Usage: extract <file>
 extract () {
   if [ -f $1 ] ; then
@@ -49,7 +76,7 @@ shopt -s checkwinsize
 #shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
-#[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+[ ! -x /usr/bin/lesspipe ] || eval "$(SHELL=/bin/sh /usr/bin/lesspipe)"
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
@@ -93,25 +120,31 @@ xterm*|rxvt*)
     ;;
 esac
 
-# enable color support of ls and also add handy aliases
-if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-    alias ls='ls --color=auto'
-    #alias dir='dir --color=auto'
-    #alias vdir='vdir --color=auto'
-
-    #alias grep='grep --color=auto'
-    #alias fgrep='fgrep --color=auto'
-    #alias egrep='egrep --color=auto'
+# illumos may provide GNU tools separately from the native utilities.
+if command -v dircolors >/dev/null 2>&1; then
+    if [ -r "$HOME/.dircolors" ]; then
+        eval "$(dircolors -b "$HOME/.dircolors")"
+    else
+        eval "$(dircolors -b)"
+    fi
 fi
-
-# colored GCC warnings and errors
-#export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
-
-# some more ls aliases
-#alias ll='ls -l'
-#alias la='ls -A'
-#alias l='ls -CF'
+if command ls --color=auto -d . >/dev/null 2>&1; then
+    alias ls='ls --color=auto'
+elif [ -x /usr/gnu/bin/ls ]; then
+    alias ls='/usr/gnu/bin/ls --color=auto'
+else
+    alias ls='ls -F'
+fi
+if command grep --version 2>/dev/null | command grep -i gnu >/dev/null 2>&1; then
+    alias grep='grep --color=auto'
+elif command -v ggrep >/dev/null 2>&1; then
+    alias grep='ggrep --color=auto'
+fi
+alias ll='ls -l'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -122,13 +155,28 @@ if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
-# enable programmable completion features (you don't need to enable
-# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
-# sources /etc/bash.bashrc).
+# Framework paths used by Linux, OmniOS/OpenIndiana, pkgsrc and OpenCSW.
 if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
-    . /usr/share/bash-completion/bash_completion
-  elif [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion
-  fi
+    for completion_file in /usr/share/bash-completion/bash_completion \
+                           /etc/bash_completion \
+                           /etc/bash/bash_completion \
+                           /opt/local/share/bash-completion/bash_completion \
+                           /opt/local/etc/bash_completion \
+                           /opt/ooce/share/bash-completion/bash_completion \
+                           /opt/csw/share/bash-completion/bash_completion \
+                           /opt/csw/etc/bash_completion; do
+        if [ -r "$completion_file" ]; then
+            . "$completion_file"
+            break
+        fi
+    done
+    unset completion_file
 fi
+
+# Load NVM only on machines where it is installed.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[ ! -s "$NVM_DIR/nvm.sh" ] || . "$NVM_DIR/nvm.sh"
+[ ! -s "$NVM_DIR/bash_completion" ] || . "$NVM_DIR/bash_completion"
+
+# Private machine-specific settings belong outside the shared repository.
+[ ! -r "$HOME/.bashrc.local" ] || . "$HOME/.bashrc.local"
